@@ -1,0 +1,74 @@
+import * as React from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+
+export default function LoginPage() {
+  const { data, setData, post, processing, errors, reset } = useForm({
+    email: '',
+    password: '',
+    remember: false as boolean,
+  });
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    post('/login', {
+      onSuccess: () => reset('password'),
+    });
+  };
+
+  return (
+    <>
+      <Head title="Login" />
+
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <form
+          onSubmit={submit}
+          className="w-full max-w-md rounded-2xl border bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+        >
+          <h1 className="mb-5 text-xl font-semibold">Masuk</h1>
+
+          <label className="mb-2 block text-sm">Email</label>
+          <input
+            type="email"
+            value={data.email}
+            onChange={(e) => setData('email', e.target.value)}
+            className="mb-2 w-full rounded-xl border px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+          />
+          {errors.email && <p className="mb-2 text-xs text-rose-500">{errors.email}</p>}
+
+          <label className="mb-2 mt-3 block text-sm">Password</label>
+          <input
+            type="password"
+            value={data.password}
+            onChange={(e) => setData('password', e.target.value)}
+            className="mb-2 w-full rounded-xl border px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
+          />
+          {errors.password && <p className="mb-2 text-xs text-rose-500">{errors.password}</p>}
+
+          <label className="mt-3 inline-flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={data.remember}
+              onChange={(e) => setData('remember', e.target.checked)}
+            />
+            Ingat saya
+          </label>
+
+          <button
+            type="submit"
+            disabled={processing}
+            className="mt-5 w-full rounded-2xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-slate-900"
+          >
+            {processing ? 'Memproses…' : 'Login'}
+          </button>
+
+          <p className="mt-4 text-center text-sm opacity-80">
+            Belum punya akun?{' '}
+            <Link href="/register" className="font-medium hover:underline">
+              Daftar
+            </Link>
+          </p>
+        </form>
+      </div>
+    </>
+  );
+}

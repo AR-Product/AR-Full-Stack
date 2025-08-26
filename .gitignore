@@ -1,0 +1,40 @@
+# --- Global ---
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.env
+*.env
+*.env.*
+
+# VSCode (optional: kalau mau commit settings, hapus baris ini)
+.vscode/
+
+# --- Laravel ---
+/belajar-laravel/vendor/
+/belajar-laravel/node_modules/
+/belajar-laravel/public/storage
+/belajar-laravel/storage/*.key
+/belajar-laravel/storage/logs/*
+/belajar-laravel/storage/framework/cache/*
+/belajar-laravel/storage/framework/sessions/*
+/belajar-laravel/storage/framework/views/*
+/belajar-laravel/.env
+/belajar-laravel/.env.*
+
+# --- Vue 2 app ---
+/vue-frontend/node_modules/
+/vue-frontend/.env*
+/vue-frontend/.cache
+/vue-frontend/.eslintcache
+# umumnya jangan commit hasil build:
+# kalau server Nginx ambil dari volume hasil build docker, aman di-ignore
+/vue-frontend/dist/
+
+# --- Docker data ---
+/docker-services/pgdata/
+/docker-services/*.env
+
+# --- Nginx logs ---
+/nginx/*.log
